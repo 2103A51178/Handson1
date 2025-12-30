@@ -1,0 +1,466 @@
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: $radius;
+  width: 320px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ 
+  h2 {
+    color: $primary;
+  }
+ 
+  p {
+    margin-bottom: 10px;
+  }
+ 
+  .actions {
+    display: flex;
+    gap: 10px;
+ 
+    button {
+      padding: 8px 12px;
+      background: $primary;
+      border: none;
+      border-radius: $radius;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+ 
+      &:hover {
+        /* replaced darken($primary, 10%) with color.adjust */
+        background: color.adjust($primary, $lightness: -10%);
+      }
+ 
+      &:active {
+        transform: scale(0.95);
+      }
+ 
+      .icon {
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+ 
+// ---------- 2. Nested Navigation Menu ----------
+.menu {
+  margin-top: 30px;
+ 
+  ul {
+    list-style: none;
+    padding: 0;
+ 
+    li {
+      margin: 8px 0;
+ 
+      a {
+        text-decoration: none;
+        color: $primary;
+        font-weight: bold;
+ 
+        &:hover {
+          text-decoration: underline;
+        }
+ 
+        span {
+          color: $secondary; // deeper nested level
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+ 
+
+
+
+
+$tagsColor: red;
+$align_items: center;
+
+h1 {
+  color: $tagsColor;
+  background-color: aqua;
+  text-align: $align_items;
+}
+
+p {
+  color: $tagsColor;
+  font: {
+    weight: bold;
+    size: 14px;
+  }
+  text: {
+    align: center;
+    transform: uppercase;
+  }
+}
+
+nav {
+  ul {
+    padding: 5;
+    margin: 5;
+    li {
+      display: inline-block;
+      a {
+        display: block;
+        padding: 8px 12px;
+        font-size: 24px;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@mixin buttonStyle($mixinColor: yellow) {
+  border-radius: 10px;
+  padding: 16px 32px;
+  border: none;
+  display: inline-block;
+  color: $mixinColor;
+}
+
+.buttonOne {
+  @include buttonStyle(white);
+  background-color: green;
+}
+
+.buttonTwo {
+  @include buttonStyle();
+  background-color: pink;
+}
+
+
+
+Project - Website 
+Hundreds of buttons 
+- Client - Blue - Color of the button 
+- Change Request - Purple 
+- Tedious task 
+	- Time consuming 
+	- Decrease in Poductivity 
+	- Resources wasted 
+	- Increase in cost
+ 
+let color = "blue" --- "Yellow"
+ 
+Color - Hundred times
+ 
+%colortag : blue; to %colortag : yellow;
+ 
+h1{
+	color: $colortag
+}
+ 
+p{
+		color: $colortag
+ 
+}
+ 
+SASS
+	- Syntactically Awesome Style Sheets 
+	- A CSS pre processor 
+	- gets converted / compiled into normal CSS 
+	- Extended version of CSS 
+	- Features 
+		- Vraiables 
+		- Nesting 
+		- Mixins 
+		- Functions - Color Manipulation funxtions, arithmeeitc functions, looping
+		- Inheritance 
+		- Partials & Imports 
+	- Dynamic style sheet language
+ 
+Why SASS ?
+	- To avoid repititive code 
+	- To organize code better
+	- To keep code clean using nesting 
+	CSS is flat 
+<div>
+<div>
+<ul>
+<li>
+<a></a>
+</li>
+</ul>
+</div>
+</div>
+ 
+	.div{
+ 
+	}
+ 
+	.div div{
+ 
+	}
+ 
+	div div ul{
+ 
+	}
+	- To reusr styles 
+	- To reduce development time 
+	- To manage huge projects easily
+ 
+It has 2 types of syntax - SASS  and SCSS - Sassy CSS
+ 
+CSS
+ 
+h1 {
+	color: blue; backgorund-color: yellow; font-size: 16px;
+}
+ 
+SASS
+ 
+h1 
+	color: red;
+	backgorund-color: pink;
+	font-size: 14px;
+ 
+SCSS - Similar to CSS - Logical statements, Looping
+ 
+uses of SASS - 
+- Own syntax to use in CSS 
+- Easy to Maintain 
+- Less code, code  more efficiently , faster, easier 
+- Super set of CSS - New features 
+- Open Source and free 
+- Compatible with all the versions of CSS  
+ 
+Limitations 
+Project - 10
+5 of them - SASS , 5 - CSS
+ 
+A - SASS - using SASS - index.css 
+B - CSS - index.css
+ 
+npm install sass -g
+sass --version
+ 
+Extension - filename.scss
+ 
+SASS Variables - Store the value - change the value 
+$variable_name: value;
+ 
+To compile SASS file 
+sass scss filename css filename
+ 
+index.scss
+index.css
+ 
+sass input.scss style.css 
+	- Compile input.scss code into CSS and add the CSS code to style.css
+ 
+sass index.scss index.css
+ 
+Nesting - HTML - Elements inside other elements
+ 
+<body>	
+<div>
+<soan></span>
+</div>
+</body>
+ 
+<nav>
+<ul>
+<li>
+<a></a>
+</li>
+</ul>
+</nav>
+ 
+CSS
+ 
+nav {
+	---- styling 
+}
+ 
+nav ul{
+	--- CSS 
+}
+ 
+nav ul li {
+	--- CSS 
+}
+ 
+nav ul li a {
+	---- Style 
+}
+ 
+SCSS
+ 
+nav {
+	--------- CSS -----
+	ul {
+		------ CSS ------
+		li{
+			------- css-----
+			a{
+				---- cSS --------
+			}
+		}
+	}
+}
+ 
+Make changes into file - WATCH FLAG - look for changes in the file  
+	- sass --watch input.scss style.css
+ 
+Nested Properties 
+font-size
+font-family 
+font-weight
+ 
+background-color 
+backgorund-image 
+background-position
+ 
+SASS 
+font{
+	size: ,
+	family; ,
+	weight 
+}
+ 
+Directive - @ - Pre processor - Special meaning
+ 
+Mixin - Repeatable piece of code - style the web page 
+Include
+ 
+@mixin mixinname() {
+	---- Repeatable piece of code 
+	text-align: center;
+	font-size: 14px;
+	text-transform : uppercase;
+	padding: 5px
+}
+ 
+.p1{
+	@include mixinname()
+}
+ 
+.p2{
+	@include mixinname()
+	margin:5px
+}
+ 
+@Include - include the mixin that we have created/ defined
+ 
+Parametersied Mixins - Pass parameter to the mixin
+ 
+ 
+@mixin mixinname($align) {
+	---- Repeatable piece of code 
+	text-align: center;
+	font-size: 14px;
+	text-transform : uppercase;
+	padding: 5px;
+	text-align: $align 
+}
+ 
+.p1{
+	@include mixinname(left)
+}
+ 
+.p2{
+	@include mixinname(right)
+	margin:5px
+}
+ 
+Functions - Used to return a value
+ 
+@function functionName(){
+	return value 
+}
+ 
+Interactive shell - calculate arithmetic operations 
+sass -i
+ 
+Developer A - CSS Properties 
+Developer B - Inherit the properties from rthe existing CSS
+ 
+p{
+	---- A ---- CSS ----
+}
+ 
+p2{
+	-----
+}
+ 
+@extend - CSS Selectors - Inherits the properties form existing styles
+ 
+Color manipulation functions 
+- backgorund-color : yellow
+ 
+- darken(color, amount )
+- lighten(color, amount)
+- rgna()
+- invert(white)
+- opacity()
+- transparent()
+- saturate()
+- desaturate()
+ 
+Logical statements 
+@if(conditon){
+	---- code
+}@else{
+	---- code 
+}
+ 
+Looping - FOR, WHILE
+ 
+@for(initialistation, conditon, inc/ dec){
+ 
+}
+ 
+String Interpolation - SASS - #{$i} - JS - +
+a-1{
+	--- css
+}
+ 
+a-2{
+	---
+}
+ 
+a-3{
+	----
+}
+ 
+$i: 1;
+@while condition{
+	css properties 
+	increement 
+}
+ 
+$i: 1;
+ 
+@while $i <= 8 {
+  .a-#{$i} {
+    height: 50px;
+    background-color: darken(yellow, $i * 5);
+    width: 100px * $i;
+  }
+ 
+  $i: $i + 1;
+}
+ 
+$menu : (Home, About, Contact, Services)
+ 
+@each $item in $menu{
+	--- CSS prop 
+}
+ 
+ 
+.home{
+	--- img 
+}
+ 
+.services{
+	--- img 
+}
+ 
+ 

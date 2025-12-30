@@ -1,0 +1,197 @@
+Overview of UI / Frontend Development Stack
+ 
+User Interface 
+	- Point of contact between user/ Human and computers
+ 
+Development Stack / Software stack/ Technology stack 
+	- Combination of tools, technologies, libraries and frameworks
+ 
+Website - Collection of web pages
+ 
+Web page - A document which we render onto browser
+ 
+Technologies - Building Blocks of Frontend 
+	- HTML, CSS & JavaScript
+ 
+HTML - Hyper Text Markup Language 
+     - Create / Define the structure of a web page 
+     - Uses HTML Tags & Elements 
+       - Tags - Representation 
+		- <p>, <hwading tags > , <img /> , <form > , <table>, <tr> , <td>
+	- Elements - <p>This is a Element </p>
+	- Attributes - Characterstics/ properties - Provides some additional info about HTML tag 
+		-<img src="" alt="" />, class, type, name, id 
+	- Extension - .html
+ 
+CSS - Cascading Style Sheet 
+	- Style the web page 
+	- Look & Feel 
+	- CSS selectors - class, id, tags
+	p - color - red - id 
+	p - color - blue - demo - class 
+	p - color - blue - demo
+ 
+	- 3 ways 
+	- Inline, External, Internal 
+	External - CSS file - filename.css - CSS Properties 
+	Internal - <Style>CSS</style>
+	Inline - style attribute
+ 
+JavaScript - Add the content dynamically - Website dynamic
+	- Adds interactivity / behavior to the web page 
+	- Responding to events 
+	- Provides logic/ Functionality to the web page 
+	- Synchronous - Eecute the code in sequential order 
+	- One after the other 
+	- Single threaded - Executes one line at a time 
+	- Extension = filename.js
+<script>JS Code </script>
+ 
+ACTIVITY 
+	- Create a HTML Document - h1 to h6, p, img, table - list of employee, Form - username, email, age, deopdown - Gender , Text area - Comments, Button - Register
+ 
+AJAX - 
+	Update a web page without reloading 
+	- Request data -> send req -> process the request -> send res to UI 
+	- Asynchronous JavaScript and XML
+ 
+	- Button is clicked - Event 
+	- XMLHttpRequest Obj will be created -> send a request to the server 
+	- Server process the request 
+	- Server send back the response 
+	- Response is read by Javascript - UI
+ 
+readyState - Hold the status of the req object 
+		0 - request not yet initialised 
+		1- Server connection established 
+		2- req received 
+		3- Processing request 
+		4 - request finished 
+Frameworks 
+	- Backbone to create a web application 
+	- Provide power (Features) to HTML, CSS & JS 
+	- Development will be faster 
+	- Ease of use 
+	- Makes programming faster
+ 
+HTML, CSS, JS - WEBSITE 
+			- 10,000 FILES 
+			- Effort, resources 
+			- Development time - High 
+			- Increase in cost 
+Design Pattern - MVC 
+Model View Controller
+ 
+View - Presentation layer 
+Model - data layer 
+Controller - Intermediary between View & Model
+ 
+JavaScript MVC Frameworks 
+Angular - Fully furnished Flat - Builder rules - Google 
+	- Frontend 
+		- MVC pattern 
+		- Cross platform 
+		- Typescript
+ 
+Pros - Structure 
+Cons - Heavy,
+ 
+2. React - JS Library - create UI of an application 
+		- Developed by Facebook 
+		- Frontend 
+		- Cross - platoform 
+		- Javascript
+ 
+Pros - fast, Reusable components, Ease of use
+ 
+NodejS - Server side run time environment 
+		- Directly execute JS Files 
+		- Backend 
+		- Cross platform , Uses V8 JS engine 
+		- C , C++, JS
+IDE - Coding Workspace (Intergrated Development Environment)
+	- Provide some functionalities/ features which helps developers to write code easily and efficinetly
+ 
+- Syntax highlighting
+- Auto suggestions 
+- Error warnings 
+- Project structure
+ 
+- VS Code, Sublime, Web Storm, Atom, etc
+ 
+Version Control System - Git 
+- Git is a time machine for your code
+ 
+Word - Final 
+	- Final2.doc 
+	- Final3.doc 
+Git does this automatically  
+- You can go back to old versions 
+- Multiple people can work on same project
+ 
+App - Landing page - Deployed 
+App - Landing page, support page -> error - Deployed
+ 
+project - 5 Developers
+ 
+1 - Dev - Login page - 5 files - Copy - 
+2 - Dev - Landing page - 3 files + 5 files - Authentication - prod 
+3 - DEv - Contact page - 2 files 
+4 DEv - About page  - 4 files 
+5 Dev - Backend  - 6 files
+ 
+Local                  Developmemnt              Production 
+Login / Home                    Push login code 
+Home                     push home code 
+Contact
+ 
+git status - Track the code changes
+ 
+git add path - Add one file 
+git add . - All the files
+ 
+git commit -m "login page"
+ 
+git pull
+ 
+git merge
+ 
+git push
+ 
+NPM - Node package Manager 
+	- App store for Developers 
+	- It manages millions of packages 
+	- Manage libraries and packages/ dependancies 
+	- npmjs.com
+ 
+	App - Tailwind - Search - Download - Include into your project 
+Basic commanfs 
+npm install packagename - Latest version 
+npm install packagename -g 
+npm ls 
+npm update packagename
+npm install packagename@version 
+npm uninstall packagename
+ 
+React - Testing library - Publish package - npm - Download
+ 
+Develop a project - Manual process
+ 
+Planning / Requirement gathering 
+Design 
+Develop the code 
+Testing 
+Build 
+Deploy & Maintain
+ 
+Limitations 
+- Time consuming 
+- Error 
+- Cost 
+- Resources 
+- Decrease the productivity  
+ 
+Build tools - Program - Automate the process of creating an application from source code Developmemnt to deployment  
+ 
+Webpack 
+Gulp 

@@ -1,0 +1,80 @@
+import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+ 
+ 
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  empId = '';
+  name = '';
+  project = '';
+ 
+  employees: any[] = [];
+ 
+  constructor(private http: HttpClient) {
+    this.loadEmployees();
+  }
+  addEmployees() {
+    if (!this.empId || !this.name || !this.project) return;
+ 
+    this.http.post('http://localhost:5050/api/employees', {
+      empId: this.empId,
+      name: this.name,
+      project: this.project
+    }).subscribe(() => {
+      this.empId = '';
+      this.name = '';
+      this.project = '';
+      this.loadEmployees();
+    })
+  }
+ 
+  loadEmployees() {
+    this.http.get<any[]>('http://localhost:5050/api/employees')
+      .subscribe(data => this.employees = data);
+  }
+}
+
+
+<div>
+  <h2> Employee Portal</h2>
+ 
+  <input placeholder="EmpId"
+  [(ngModel)] = "empId"/> <br /><br />
+ 
+    <input placeholder="Name"
+  [(ngModel)] = "name"/> <br /><br />
+ 
+      <input placeholder="Project"
+  [(ngModel)] = "project"/> <br /><br />
+ 
+  <button (click)="addEmployees()">Add Employee</button>
+  <button (click)="loadEmployees()">Employee List</button>
+ 
+  <table>
+    <thead>
+      <tr>
+        <th>EmpId</th>
+        <th>Name</th>
+        <th>Project</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="employees.length === 0">
+        <td colspan="3">No Employees Found</td>
+      </tr>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.empId }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.project }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

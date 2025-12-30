@@ -1,0 +1,169 @@
+
+Bootstrap
+	- Frontend Framework - Styling - UI of an application
+	- Makes the styling easy 
+	- Readymade UI - Templates - Forms, Tables, Buttons, Typographs, etc 
+	- Pre defined features - Style 
+	- Class Names 
+	- Responsiveness - Adapatable with all the devices 
+	- Compatible with all the browsers
+ 
+	<input type="button>
+<button class="sample"> Save </button>
+ 
+	<button class="btn btn-primary"> Login </button>
+ 
+	.sample{
+		color: "white",
+		backgorund-color: "blue",
+		padding: "5px",
+		cursor: pointer,
+		border-radius: "5px"
+	}
+ 
+Bootstrap can be used in 2 different ways 
+1. Dowload & Include into your project 
+2. Using CDN Links
+ 
+bootstrap - Day3 
+demo.html - Link, script
+ 
+Bootstrap is made up of Bootstrap CSS & Bootstrap JS 
+Bootstrap CSS - For styling 
+Bootstrap JS - For Interactive behaviour
+ 
+Bootstrap JS handles 
+- Tooltips
+- Carousels 
+- Open & Close Menu 
+- Popups
+ 
+- Grid System 
+- GRID -  Rows and Columns - Layout of web page - Responsiveness
+ 
+- Each row can have upto 12 columns
+ 
+class - col - x
+ 
+Bootstrap provides different classes for different devices
+ 
+Large Devices - lg - Laptops/ Desktops - 1200px
+Medium Devices - md - Laptops - 990px 
+Small devices - sm -  Tablets - 768px
+Extra Small devices - xs - col - Mobile Phones - <768px
+ 
+Classnames - col-device-columnspaces
+	- col-lg-2
+	- col-md-4
+	- col-sm-6
+	- col-12
+ 
+Large devices - 
+Each row - 4 Columns - 12/4 = 3 
+	- col-lg-3
+ 
+Create 4 rows 
+- Large devices 
+	Row - 6 Colums
+ 
+- Medium device 
+Row - 4 Colums 
+- Small Device 
+Row - 3 colums 
+- Extra small device 
+- 12 columns
+ 
+ 
+Create a row for medium devices - 6 unequal columns 
+2, 3, 1, 4, 1, 1 = 12
+Create a row for small devices - 4 unequal columns 
+Create a row for large devices  - 2 unequal columns
+ 
+Provide Responsiveness 
+Create a row - Responsive 
+xs - 1 column - 12 column spaces 
+sm - 2 columns - 6 column spaces 
+md - 3 columns - 4 column spaces
+lg - 4 columns - 3 column spaces
+ 
+Create a product Gallery using Grid 
+On mobile → 1 product in each row
+On tablet → 2 products in each row
+On desktop → 4 products in each row
+ 
+Mobile View:
+[Product 1]
+[Product 2]
+[Product 3]
+[Product 4]
+ 
+Tablet View:
+[Product 1] [Product 2]
+[Product 3] [Product 4]
+ 
+Desktop View:
+[1] [2] [3] [4]
+ 
+Responsive design 
+<div class="row">
+<div class="col-lg-3 rest of devices ">
+<div class="p-3 text-center border rounded">
+<img />
+<h4>Product Name </h4>
+<button>Add to Cart </button>
+</div>
+</div>
+</div>
+ 
+Bootstrap Typographs
+ 
+ACTIVITY - blog.html
+Create a blog-style article using Bootstrap typography.
+Your page must include all the following elements:
+ 
+use:
+ 
+h1–h6 headings
+display-1 to display-6
+lead text
+Alignment classes: text-start, text-center, text-end
+Colors: text-primary, text-success, text-danger, etc.
+Background colors: bg-warning, bg-info, bg-dark text-white
+Font weight: fw-bold, fw-light, fw-semibold
+Font style: fst-italic, fst-normal
+Text transform: text-uppercase, text-lowercase, text-capitalize
+Lists: ordered, unordered, inline lists
+Blockquote with blockquote-footer
+Muted text
+Small text
+Horizontal rule <hr>
+Code snippet using <code>
+ 
+ 
+Form - input - type, name, class , max, min, required
+ 
+form-group - Provides structure in grouping different form elements like label, input, tags, controls
+ 
+form-control - Customise by providing focus, padding, sizing
+ 
+form-label
+ 
+create a patient registration form '
+First name
+last name
+gender - radio buttons
+Age - type - number 
+text area - comments 
+appointment date 
+Image 
+Languages known - dropdown
+Buttons - Save, Reset
+ 
+ACTIVITY 
+Student Profile Dashboard 
+- A Banner 
+- Student Statistics - (Use Grid) - Acyive learners, Upcoming Assignments, Tasks completed 
+- Student Information table 
+	- Name, Email, Skill, Score 
+- Student Registration Form 
+	- Name, Email, Skill DSelection Submit Button

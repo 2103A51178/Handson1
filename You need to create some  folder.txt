@@ -1,0 +1,36 @@
+You need to create some  folder :
+ 
+Then Click on terminal:
+ 
+Choose JSDebg TErminal
+Step 1
+npx create-react-app reactapp
+ 
+Step 2:
+cd reactapp
+ 
+Step 3:
+npm start
+ 
+Break till 2PM.
+ 
+ JSX: HTML + CSS + JS 
+Rules:
+ 
+1. We can return only one single parent element.use React.Fragment
+ 
+2.If you want to compile JS code inside JSX ,you ned too wrap imside {}
+ 
+3.Close the tags properly unlike HTML
+ 
+4.JSX callows attributes unlike HTML but few namings will be changed.
+ 
+5. All attributes string values must be inside "" / ''
+ 
+6. To pass an object as a value to the attribute we need to wrap inside {}
+Assignment:
+ 
+ 
+ 
+Try Inline Styling and External Styling
+ 

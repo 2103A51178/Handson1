@@ -1,0 +1,104 @@
+const express = require('express');
+const cors = require('cors');
+ 
+const app = express();
+ 
+//middleware
+app.use(cors());
+app.use(express.json());
+ 
+app.get('/api/hello', (req, res) => {
+    res.json({
+        message: 'Hello from Express Backend'
+    })
+})
+ 
+app.post('/api/login', (req, res) => {
+    const { username } = req.body;
+    res.json({
+        status: 'Success',
+        user: username
+    })
+})
+ 
+app.listen(3000, () => {
+    console.log('Express is running');
+})
+
+
+
+
+import { useState } from "react"
+ 
+function App() {
+  const [message, setMessage] = useState('');
+  const [username, setUsername] = useState('');
+  const [response, setResponse] = useState('');
+ 
+  const callGetAPI = async () => {
+    const res = await fetch('http://localhost:3000/api/hello');
+    const data = await res.json();
+    setMessage(data.message);
+  }
+  // write a function for calling POST api
+  //fetch {
+//   method: 'POST',
+// headers: {'content-type': 'application/json'}},
+// body: JSON.stringify({ username})
+//
+ 
+  return (
+    <>
+      <h1>Server Communication</h1>
+      <button onClick={callGetAPI}> Call Get API</button>
+      <h2>Message: {message}</h2>
+      {/* create input field to enter username
+      create button callPostAPI
+      {response} */}
+    </>
+  )
+}
+ 
+export default App
+ 
+
+
+
+
+mongodb: Download MongoDB Community Server | MongoDB
+
+
+mongodb://localhost:27017/
+C:\Program Files\MongoDB\Server\8.2\bin
+
+
+
+
+
+mongoClient.connect( url, ( err, client) => {
+if (err) {
+            console.log("error connecting to database :"+err);
+} else {
+             console.log("Connected to database");
+             const db = client.db(dbName);
+             db.collection("USER").insertOne({
+name : “Arun",
+age : 40,
+location : ”Bengaluru"
+                });
+client.close();
+}
+});
+ 
+
+
+
+
+
+
+
+
+
+
+
+

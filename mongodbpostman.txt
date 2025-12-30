@@ -1,0 +1,286 @@
+app.put('/api/users/:id', async (req, res) => {
+try {
+const userId = req.params.id;
+const updateUser = await User.findByIdAndUpdate(
+    userId,  req.body, {
+        new: true, runValidators: true
+    }
+);
+if(!updateUser) {
+    return res.status(404).json({ message: 'User Not Found'})
+}
+const projects = await Project.find({ user: userId})
+res.json({
+    user: updateUser,
+    projects
+})
+} catch(err) {
+ res.status(400).json({ error: err.message})
+}
+})
+ 
+
+
+Exercise : try diff methods like CRUD operations.. delete and update one / multiple records
+
+
+
+
+const express = require('express');
+const cors = require('cors');
+const mongoose = require('mongoose');
+ 
+const app = express();
+ 
+app.use(cors());
+app.use(express.json());
+ 
+mongoose
+  .connect('mongodb://localhost:27017/myDatabase')
+  .then(() => console.log('MongoDB Connected'))
+  .catch(err => console.error(err));
+ 
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true
+    },
+    role: {
+      type: String,
+      required: true
+    },
+    experience: {
+      type: Number,
+      required: true,
+      min: 0
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+ 
+const User = mongoose.model('User', userSchema);
+ 
+const projectSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
+    technology: {
+      type: String,
+      required: true
+    },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+ 
+const Project = mongoose.model('Project', projectSchema);
+ 
+app.get('/api/users', async (req, res) => {
+  const users = await User.find().select('-_id');
+  res.json(users);
+});
+// update users
+app.post('/api/users', async (req, res) => {
+  try {
+    const user = await User.create(req.body);
+    res.status(201).json(user);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+ 
+app.get('/api/projects', async (req, res) => {
+    const projects = await Project.find().populate('user');
+    res.json(projects);
+});
+//update projects
+app.post('/api/projects', async (req, res) => {
+  try {
+    const project = await Project.create(req.body);
+    res.status(201).json(project);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+//how to get respective users project information
+ 
+app.put('/api/users/:id', async (req, res) => {
+try {
+const userId = req.params.id;
+const updateUser = await User.findByIdAndUpdate(
+    userId,  req.body, {
+        new: true, runValidators: true
+    }
+);
+if(!updateUser) {
+    return res.status(404).json({ message: 'User Not Found'})
+}
+const projects = await Project.find({ user: userId})
+res.json({
+    user: updateUser,
+    projects
+})
+} catch(err) {
+ res.status(400).json({ error: err.message})
+}
+})
+ 
+app.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Try to understand Idempotency in HTTP Methods:
+ 
+HTTP Method	Idempotent?	Why
+GET	
+Yes
+	Only reads data
+PUT	
+Yes
+	Updates resource to same state
+DELETE	
+Yes
+	Deleting again has no effect
+POST	
+No
+	Creates new resource each time
+PATCH	
+Depends
+	Usually NOT idempotent
+Here in our case we are changing the DB for collections like users and projects: 
+GET with ID = Fetch specific data
+Allowed
+
+No DB change
+PUT with ID = Modify that same resource
+Allowed
+
+DB change expected
+ 
+
+
+
+
+
+
+
+
+PROJECT TITLE
+
+Task Allocation and Tracking Backend System
+OBJECTIVE
+Design and implement a Node.js backend application that demonstrates advanced understanding of asynchronous programming, REST API design, MongoDB data modeling, and promise-based execution control.
+TECHNOLOGY STACK (MANDATORY)
+Node.js
+Express.js
+MongoDB
+Mongoose
+Native Promises
+Bluebird (mandatory usage)
+Postman (for API testing)
+FUNCTIONAL REQUIREMENTS
+SERVER SETUP
+Create an Express-based Node.js server
+Enable JSON parsing and CORS
+Application must run on port 3000
+DATABASE CONFIGURATION
+Connect to MongoDB using Mongoose
+Database name must be taskDB
+DATA MODELS
+
+A. User Collection
+
+Fields:
+name (String, required, unique)
+department (String, required)
+level (String, required)
+createdAt (auto-generated)
+title (String, required)
+priority (String: Low, Medium, High)
+status (String: Assigned, InProgress, Completed)
+assignedTo (ObjectId reference to User)
+createdAt (auto-generated)
+REST API REQUIREMENTS
+USER APIs
+Create a user
+Fetch all users
+Update user information using PUT with ID
+TASK APIs
+Create a task and assign it to a user
+Fetch all tasks with assigned user details populated
+Update task status using PUT with ID
+ASYNC AND PROMISE REQUIREMENTS
+ASYNCHRONOUS CONTROL
+All database operations must use async/await
+No callback-based database access is allowed
+BLUEBIRD USAGE (MANDATORY)
+Use Bluebird to introduce a controlled delay before task creation
+Use Bluebird to limit concurrent task assignments (example: only 2 tasks processed at a time)
+DATA RELATIONSHIP REQUIREMENTS
+RELATIONSHIP HANDLING
+One user can have multiple tasks
+Tasks must reference user _id
+Use populate() when fetching task data
+DATA INTEGRITY RULES
+VALIDATION AND CONSISTENCY
+Duplicate user names must be prevented
+Invalid user IDs must not allow task creation
+Proper error messages must be returned
+NON-FUNCTIONAL REQUIREMENTS
+CODE QUALITY
+Clean and modular code
+Meaningful variable and function names
+Proper folder structure encouraged
+API DESIGN
+Correct HTTP verbs must be used
+Proper HTTP status codes required
+Clear separation of concerns
+DELIVERABLES
+Node.js project folder
+Server entry file
+Mongoose schemas
+Working APIs testable via Postman
+EVALUATION CRITERIA
+Node.js fundamentals and async handling
+Correct usage of Promises and Bluebird
+MongoDB schema and relationship modeling
+REST API correctness
+Code readability and structure
+CONSTRAINTS
+No frontend implementation
+No third-party ORM other than Mongoose
+No hard-coded data
+Internet usage limited to documentation
+ 
+Sagiri, Rajesh
+PROJECT TITLE  Task Allocation and Tracking Backend System    OBJECTIVE  Design and implement a Node.js backend application that demonstrates advanced understanding of asynchronous programming, REST API design, MongoDB data modeling, and promise-based execution control.    TECHNOLOGY STACK (MANDATO…
+Exercise: Here
+ 

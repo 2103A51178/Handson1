@@ -1,0 +1,323 @@
+npm install @reduxjs/toolkit react-redux
+ 
+npm install react-router-dom
+ 
+npm install bootstrap-icons
+
+npm install axios
+
+npm install bootstrap
+ 
+
+
+ 
+in index.js:
+ 
+ 
+ 
+ 
+place these two imports
+ 
+ 
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+ 
+
+
+index.js:
+ 
+ 
+
+
+Do Any project based on topics discussed.
+ 
+Also try to use DB.jSON instead of using API links
+ 
+ 
+BY Monday afternoon submit your code in chat.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import { Classcomp } from './components/class&func/Classcomp';
+import { Functionalcomp } from './components/class&func/Functionalcomp';
+import { Jsxcomp } from './components/JSX/Jsxcomp';
+import { Netflixparent } from './components/Props/Netflixparent';
+import Stylecomp from './components/Styles/Stylecomp';
+import Effectcomp from './components/Hooks/Effectcom';
+import Customcomp from './components/Hooks/Customcomp';
+import Contextcomp from './components/context/Contextcomp';
+import Refcomp from './components/Hooks/Refcomp';
+import Statecomp from './components/State/Statecomp';
+import Memocomp from './components/Hooks/Memocomp';
+import Eventcomp from './components/events/Eventcomp';
+import COnditioncomp from './components/conditional render/COnditioncomp';
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import Home from './components/Routing/Home';
+import Contact from './components/Routing/Contact';
+import About from './components/Routing/About';
+import Navbar from './components/Routing/Navbar';
+ 
+ 
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <>
+    <BrowserRouter>
+    <Navbar/>
+      <Routes>
+        <Route path='/Home' element={<Home />} />
+        <Route path='/Contact' element={<Contact/>} />
+        <Route path='/About' element={<About/>} />
+      </Routes>
+ 
+    </BrowserRouter>
+  </>
+);
+ 
+ 
+ 
+ 
+Navbar:
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { Link } from "react-router-dom";
+ 
+ 
+export default function Navbar() {
+    return (
+        <>
+            <nav>
+                <Link to={"/Home"}>Home  | </Link>
+                <Link to={"/Contact"}>Contact  | </Link>
+                <Link to={"/About"}>About   </Link>
+            </nav>
+        </>
+    )
+}
+ 
+Home:
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import React from 'react';
+ 
+export default function Home() {
+    return (
+        <div style={{ fontFamily: 'Arial, sans-serif', padding: '40px', textAlign: 'center' }}>
+            {/* Hero Section */}
+            <section style={{ marginBottom: '40px' }}>
+                <h1 style={{ fontSize: '3rem', color: '#333', marginBottom: '10px' }}>
+                    Welcome to Our Website
+                </h1>
+                <p style={{ fontSize: '1.2rem', color: '#555', maxWidth: '600px', margin: '0 auto' }}>
+                    Discover amazing features, learn more about us, and get in touch. We’re here to make your experience seamless and enjoyable.
+                </p>
+                <button
+                    style={{
+                        marginTop: '20px',
+                        padding: '12px 24px',
+                        fontSize: '1rem',
+                        backgroundColor: '#007bff',
+                        color: '#fff',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'pointer'
+                    }}
+                >
+                    Get Started
+                </button>
+            </section>
+ 
+            {/* Features Section */}
+            <section style={{ display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
+                <div style={{ width: '250px', padding: '20px', border: '1px solid #ddd', borderRadius: '8px' }}>
+                    <h3 style={{ color: '#007bff' }}>Fast Performance</h3>
+                    <p style={{ color: '#555' }}>Experience lightning-fast load times and smooth navigation.</p>
+                </div>
+                <div style={{ width: '250px', padding: '20px', border: '1px solid #ddd', borderRadius: '8px' }}>
+                    <h3 style={{ color: '#007bff' }}>Responsive Design</h3>
+                    <p style={{ color: '#555' }}>Enjoy a perfect view on any device, from mobile to desktop.</p>
+                </div>
+                <div style={{ width: '250px', padding: '20px', border: '1px solid #ddd', borderRadius: '8px' }}>
+                    <h3 style={{ color: '#007bff' }}>Easy Navigation</h3>
+ 
+                </div>
+            </section>
+        </div>
+    );
+};
+ 
+ 
+ 
+COntact:
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import React from 'react';
+ 
+export default function Contact (){
+  return (
+    <div style={{ padding: '20px' }}>
+      <h1>Contact Us</h1>
+      <form style={{ display: 'flex', flexDirection: 'column', maxWidth: '400px' }}>
+        <input type="text" placeholder="Your Name" style={{ marginBottom: '10px', padding: '8px' }} />
+        <input type="email" placeholder="Your Email" style={{ marginBottom: '10px', padding: '8px' }} />
+        <textarea placeholder="Your Message" rows="4" style={{ marginBottom: '10px', padding: '8px' }}></textarea>
+        <button type="submit" style={{ padding: '10px', backgroundColor: '#007bff', color: '#fff' }}>
+          Send Message
+        </button>
+      </form>
+    </div>
+  );
+};
+ 
+ 
+ 
+About:
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import React from 'react';
+export default function About() {
+    return (
+        <div style={{ padding: '20px' }}>
+            <h1>About Us</h1>
+            <p>
+                We are a team of passionate developers committed to building high-quality applications.
+            </p>
+            <ul>
+ 
+                <li>Vision: Innovate and inspire</li>
+                <li>Values: Integrity, Collaboration, Growth</li>
+            </ul>
+        </div>
+    );
+};
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import { Classcomp } from './components/class&func/Classcomp';
+import { Functionalcomp } from './components/class&func/Functionalcomp';
+import { Jsxcomp } from './components/JSX/Jsxcomp';
+import { Netflixparent } from './components/Props/Netflixparent';
+import Stylecomp from './components/Styles/Stylecomp';
+import Effectcomp from './components/Hooks/Effectcom';
+import Customcomp from './components/Hooks/Customcomp';
+import Contextcomp from './components/context/Contextcomp';
+import Refcomp from './components/Hooks/Refcomp';
+import Statecomp from './components/State/Statecomp';
+import Memocomp from './components/Hooks/Memocomp';
+import Eventcomp from './components/events/Eventcomp';
+import COnditioncomp from './components/conditional render/COnditioncomp';
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import Home from './components/Routing/Home';
+import Contact from './components/Routing/Contact';
+import About from './components/Routing/About';
+import Navbar from './components/Routing/Navbar';
+import Shopping from './components/Shopping/Shopping';
+import { Provider } from 'react-redux';
+import store from './components/redux/Store';
+ 
+ 
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <>
+    <Provider store={store}>
+      <Shopping />
+    </Provider>
+ 
+  </>
+);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+{/* <BrowserRouter>
+  <Navbar />
+  <Routes>
+    <Route path='/Home' element={<Home />} />
+    <Route path='/Contact' element={<Contact />} />
+    <Route path='/About' element={<About />} />
+  </Routes>
+ 
+</BrowserRouter> */}
+ 
+ 
+1e5593c3
+ 
+Do Any project based on topics discussed.
+ 
+Also try to use DB.jSON instead of using API links
+ 
+ 
+BY Monday afternoon submit your code in chat.
+ 
+Ill be back in few min. Don't leave the call
+ 
+ 

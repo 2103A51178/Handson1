@@ -1,0 +1,217 @@
+JavaScript
+ 
+- Adds behaviour/ Interactivity/ Logic and functionality to the web page
+ 
+- Runs in the browser 
+- Run in the backend (NodejS)
+- Used in mobile Apps -> React Native 
+- used in desktop Apps 
+- FULL STACK LANGUGAE
+ 
+- Synchronous single threaded language 
+- Case sensitive
+ 
+var firstname = "Chandana" 
+var FirstName = "Saiteja"
+ 
+function hello(){
+ 
+}
+ 
+function Hello(){
+ 
+}
+ 
+- Loosely typed language 
+	- Do not specify the data type  
+ 
+	int a = 10
+ 
+- Each browser has a default JS Engine
+ 
+Chrome - V8 
+Firefox - Spider Monkey 
+Sfari - JS Core
+ 
+NodeJS - Open Source - Server run time environment 
+	- Execute JS Files using NodeJS 
+	- JS Engine - V8
+ 
+Command - node filename.js
+ 
+Functions 
+- Block of code/ statements used to perform specific task 
+- Reusable 
+- Increases readability  
+- Modularity 
+- Reduce repitition of code 
+- Return value, array, object, function, - Undefined
+ 
+var a = 10 
+var b = 4
+ 
+var add = a + b
+ 
+var c = 3
+var d = 5
+ 
+var f = c + d
+ 
+var message = "Hello "
+var greet = "Good Morning"
+var welocme = "Welcome to JS Session"
+ 
+- 100 lines of code - Function hundred
+ 
+hundred()
+hundred()
+hundred()
+hundred()
+hundred()
+ 
+block = {
+	----- code -----
+}
+ 
+Syntax 
+Function Statememt
+ 
+function functionName() {
+	----- statements ----- 
+}
+ 
+CamelCase Notation - each first letter of word - uppercase
+ 
+function sayHello(){
+ 
+}
+ 
+Mathematical Expression - Combination of operands and operators - Assignment operator =
+ 
+a = b + c
+ 
+Function Expression 
+- Assign a function to a variable - =
+ 
+Arrow Functions - 2015 - ES6 
+- Reduce the lines of code 
+- Preserve this keyword -Objects
+ 
+- () => {}
+ 
+ECMA - European Computer Manufacture Association 
+ECMAScript - ES - Set of standards 
+	- Ensure interoperability of jS features across different browsers  
+ 
+ES1, ES2, ... ES6 - Major features ---- REACT  
+ 
+Create a function without any parameters by using 3 ways 
+Create a function with paraameters using 3 ways
+ 
+ACTIVTY 
+Decide Weather Comment (Function Statement) 
+if temp < 20 , print cold 
+if temp < 30, print pleasant 
+else print hot
+ 
+Use Arrow function and Check if Age is Eligible for Voting (eligibility age >= 18 )
+ 
+Use Function expression to print Traffic light message 
+- Red - stop 
+- Yellow - Ready 
+- Go
+ 
+Hoisting - Accessing the variables/ Functions before they are actually Initialised 
+	- Accessing variables/ Functions on top of scope  
+ 
+Immediately Invoked Function Expression
+ 
+SCOPE - To what extent, variable can be accesseed 
+Global scope - Everywhere 
+LOcal Scope - Function scoped , Block scoped
+ 
+function (){
+	var x = 10
+}
+ 
+Block - {
+	--- var y = 2;
+}
+ 
+Closure - Function that is bundled together with its lexical scope 
+	- Function taht have access to its surrounding environment  
+ 
+	function Outer(){
+		variables 
+		function InnerFunc(){
+ 
+		}
+	}
+ 
+	Team Lead - Outer 
+	Variables inside it - Permissions 
+	Inner Function - You
+ 
+ 
+	function (){
+		name 
+setTimeOut - 	function greet(){
+		- Welcome name 
+	}
+	}
+ 
+CallBack Functions - A call back is a function you send as an argument to another function so that it can be called later
+ 
+You give a funtion to function 
+The recieving function decide when to run it  
+ 
+line 1 - 1 sec 
+line 2 - 5 sec - 6
+line 3 - 4 sec - 10
+line 4 - 2 sec
+ 
+Alarm - Setting alarm - Passing a callback 
+Alarm ringing later - Calling the callback
+ 
+setTimeOut(function(){
+	---- fetch the data from the server 
+}, 5000)
+ 
+---- code
+ 
+ACTIVITY
+Imagine ordering Pizza 
+You tell to the pizza shop - "Call me back when pizza is ready "
+While waiting, you continue doing other tasks 
+When the pizza us ready , the shop keeper call you, and you go to pick it up
+ 
+OBJECTS - OBJECT ORIWNTWD PROGRAMMING
+	- Instance of class 
+	- Store key pair values 
+	- Collection of properties and methods
+ 
+Objects are categorised into 2 types 
+1. Built-in Objects/ Pre defined 
+2. User defined/ Custom Objects  
+ 
+Built in Objects 
+Date, Math , Strings , Arrays  
+ 
+User Defined Objects 
+- Classified into 3 types 
+1. Object Literal 
+2, Object Constructor 
+3, Constructor Functions
+ 
+TEMPLATE LITERAL - ``
+ 
+PROTOTYPES - Each object in JS has a hidden property called prototype - Backup reference 
+			- Template of an object 
+			- Inherits the properyies and methods  	from object
+ 
+- Avoid duplicate memory usage
+ 
+person -> parent 
+student -> child
+ 
+500 student objects - calculatescore

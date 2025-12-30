@@ -1,0 +1,106 @@
+test("increments count button click", ()=>{ render(<DemoTest/>);
+fireEvent.click(screen.getByText("Increment"));
+ 
+expect(scree.getByText("Counter: 1")).toBeInTheDocument();
+});
+ 
+import {render,screen,fireEvent} from "@testing-library/react";
+ 
+
+
+
+
+
+import React from "react";
+ 
+const HelloWorld = () => {
+
+  return <div>Hello World</div>;
+
+};
+ 
+export default HelloWorld;
+ 
+Helloworld.js
+ 
+Test name should also be in the same name
+ 
+test('renders "Hello World" text', () => {
+
+  const { getByText } = render(<HelloWorld />);
+
+  const helloWorldElement = getByText("Hello World");
+
+  expect(helloWorldElement).toBeInTheDocument();
+
+});
+ 
+import React, { useState } from "react";
+ 
+const Counter = ({ count }) => {
+
+  const [increment, setIncrement] = useState(0);
+ 
+  const handleIncrement = () => {
+
+    setIncrement(increment + 1);
+
+  };
+ 
+  return (
+<div>
+<p>Increment: {increment}</p>
+<button onClick={handleIncrement}>Increment</button>
+</div>
+
+  );
+
+};
+ 
+export default Counter;
+
+
+
+
+
+
+
+
+
+snapshot commands 
+step by step
+(creating a new project)
+npx create-react-app (app-name)
+Cd snapshot-app
+npm install @testing-library/react @testing-library/jest-dom
+npm start
+
+
+create one js file
+SnapshotDemo.js
+create one functional component --> rendering some data (name,age)
+ 
+
+
+https://jestjs.io/docs/snapshot-testing
+Snapshot Testing · Jest
+Snapshot tests are a very useful tool whenever you want to make sure your UI does not change unexpectedly.
+ 
+react.dev
+
+
+https://playwright.dev/
+Fast and reliable end-to-end testing for modern web apps | Playwright
+Cross-browser end-to-end testing for modern web apps
+ 
+https://www.browserstack.com/guide/cypress-framework-tutorial
+Cypress Web Testing Framework: Getting Started | BrowserStack
+Learn about the features of the Cypress web testing framework with the help of examples and scenarios for running your first Cypress Test.
+ 
+ 
+
+https://circleci.com/blog/snapshot-testing-with-jest/
+https://jestjs.io/docs/snapshot-testing
+
+
+ 

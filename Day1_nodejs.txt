@@ -1,0 +1,227 @@
+// os module
+ 
+const os = require('os');
+ 
+console.log('Os Platform: ', os.platform());
+console.log('Os Arch: ', os.arch());
+//os.totalmem()
+//os.freemem()
+ 
+//path
+const path = require('path');
+ 
+//const filePath = path.join(__dirname, 'data', 'info.txt');
+const filePath2 = path.join(__dirname, 'test.txt');
+ 
+console.log("File path: ", filePath)
+console.log("File path: ", filePath2)
+ 
+//fs module
+const fs = require('fs'); // imports the fs module to the file
+ 
+fs.writeFileSync('test.txt', 'hello : from fs Write I have created');
+fs.writeFileSync('testtest.txt', 'Second file');
+ 
+fs.readFile('test.txt', (err, data) => {
+    if(err) {
+        console.log("Error reading file");
+        return;
+    }
+    console.log(data.toString());
+})
+fs.readFile('testtest.txt', (err, data) => {
+    if(err) {
+        console.log("Error reading file");
+        return;
+    }
+    console.log(data.toString());
+})
+ 
+ 
+// http module
+const http = require('http');// http module // create a webserver
+ 
+const server = http.createServer((req, res) => {
+    res.write("Hello from Node.Js server file");
+    res.end();// once response is completed it will stop sending response to avoid coninues loading
+})
+ 
+server.listen(3000);// strats the server with port : 3000
+//http://localhost:3000
+
+
+
+
+function add(a, b) {
+    return a + b;
+}
+// sub
+// div
+ 
+module.exports = add;
+// module.exports = {add, sub, div} // export multi modules to use in other application with require
+ 
+function add(a, b) {
+    return a + b;
+}
+// sub
+// div
+ 
+module.exports = add;
+// module.exports = {add, sub, div} // export multi modules to use in other application with require
+
+
+
+
+// http module
+const http = require('http');// http module // create a webserver
+const add = require('./math'); // imported local module "add"
+ 
+const server = http.createServer((req, res) => {
+    res.write("Hello from Node.Js inside project folder\n index.js file \n Welcome");
+    res.end();// once response is completed it will stop sending response to avoid coninues loading
+})
+ 
+console.log(add(5, 3));
+console.log(add(4, 3));
+console.log(add(2, 3));
+ 
+server.listen(3001);// strats the server with port : 3000
+//http://localhost:3001
+
+
+
+// block
+const fs = require('fs');
+ 
+console.log("Start Task 1");
+ 
+const data = fs.readFileSync('test.txt');
+console.log("Task 2", data.toString());
+ 
+console.log("End task 3");
+ 
+//non - block
+ 
+console.log("Start Task A");
+ 
+fs.readFile('test.txt', (err, data) => {
+    if(err) {
+        console.log("Error reading file");
+        return;
+    }
+    console.log("Task B", data.toString());
+})
+ 
+console.log("End Task C");
+ 
+
+
+
+
+
+HTML, CSS, Javascript/Typescript, V8 Engine(js code into machine code )
+Angular / React
+ 
+Full Stack : UI + BE + DB + Middleare 
+It is E2E server to client communication ....
+ 
+Angular/React
+runs on Browser
+UI focussed
+a=>can't access file system directly
+b =>can't DB connection
+ 
+Node.Js
+Runs on server
+I/O operations focusses
+Event loop async
+a & b possible
+ 
+Node.js : javascript , V8 Engine, Node APIS: Give access to systerm resources(files/os/network)
+ 
+Node,js 
+X not a Framework, 
+X not a programming language
+X not a replacement for Angular/React
+ 
+It's a runtime environment
+Non-block and even-driven arc
+It can handle multiple users efficiently
+ 
+REPL: Read Evaluate Print Loop
+ 
+// understand the nodes behaviour
+//executes js line by line // test quickly //
+ 
+//Core Modules // built-in // preinstalled modules
+ 
+//require()
+ 
+Usage of core modules
+Creating servers
+File system access(c/r/m/d)
+Works with paths
+get OS information
+ 
+: fs : file operations
+: http : creates web server
+: paths : handle file paths
+: os : system information
+ 
+ 
+npm:: node package manager // used to manage the external libraries
+npm i // install the node_modules 
+package.json // wil have information about all node packages installed/ included in the web app
+ 
+// local modules 
+//ex: create  mathematical calcualtion
+ 
+//third party module 
+//ex: npm install express
+// npm install react-router-dom
+// npm i @testing-li
+ 
+//Global Objects: varibales and functions that availabe in node js
+//no need to import / require
+ 
+__dirname: 
+__filename:
+console
+process
+setTimeout
+ 
+//Block vs Non Blocking
+Blocking : Code stops the event loop until the task completes
+Non - Block :  Allows node to continue executing other tasks
+ 
+//  Node Js Events
+// Event is an action that happens in the system // Event - driven
+// EventEmitter Class provide nodej js 
+  => create custom Events
+  => listen to Events
+  => emit events
+ 
+//Event loop
+// execute the sync code
+// handles async callbacks
+// keeps node no-blocking
+ 
+//Promises : Object // task completed or failed // resolved or rejected // pending
+ 
+pending.. // yest to start // initial State
+resolved  // task is completed
+rejected  // task is failed
+ 
+Micro task is having higher priority than Timer function
+ 
+ 
+// Streams // used to handle the data in small chunks, instead of loading everything into memory at once
+// reduce the burden to load the at a Time
+//save Time
+//save memory
+// load faster (performance)
+ 
+readable, writable , duplex(read and write both), Transform
+ 
+ 

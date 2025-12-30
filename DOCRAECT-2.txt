@@ -1,0 +1,956 @@
+Difference b/e FE and BE and what is Full stack
+ 
+ 
+Why frameworks but not HTML,CSS,JS?
+ 
+ 
+INtro to React:
+ 
+ 
+React.js is a free and open-source JS library to create WebApps.
+ 
+ 
+Developed and Maintained by META (FaceBook)
+ 
+ 
+It is light weight and easily scalable or inegrate with other libraries.
+ 
+ 
+Single-Page Applications VS Traditional Application:
+ 
+ 
+Flexibility of loading Data to the UI based on what we want to show rather than loading entire HTML page.
+ 
+ 
+Key Features of React:
+ 
+ 
+DOM:Always present in browser
+ 
+ 
+Virtual DOM: Re creation of Dom tree will happen in local system ,where it uses difing algo
+to identify the changes b/w old Virtual DOm and New Virtual DOM and then only those changes will be applied
+to Real DOM(Browser).There are lot of adv.tges due to this.
+ 
+ 
+Component Based Archtecture:These are building blocks of web app.We will break every Code into components
+rather than writing whole code in single file. Which allows us to re-use COmponnets.
+ 
+ 
+Unidirectional Data flow: (Props)
+ 
+ 
+Declrative UI with JSX: You will just write the code in react and you don't need to care about how
+it process it in backend and render it to UI.
+ 
+ 
+Speed and performance:Due to above fetures Speed and performance will be increased.
+ 
+ 
+Commands:
+ 
+ 
+npx create-react-app reactapp   // Vite 
+npm
+ 
+Class based components:
+//lifecyclemethods 
+    //binding variabvles to using this
+    //complex and heavy to maintain
+ 
+Funtional Based Components:
+ 
+//Eaier and performance also increases using Funcitonal components
+    //Hooks will replace lifecylce methods
+    //No concept of binding using This Key word
+    //All the future components and packages and libraries are being developed in Functional Based only
+
+ 
+JSX:
+ 
+1. We must always return a single parent element .We cannot return mulytple elements .
+we can use React.Fragment
+ 
+2. Use {} when embeding JS inside HTML
+ 
+3.Tags must be closed/opened properly unlike HTML.
+ 
+4.Like HTML here also we will have attributes to elemets but there will be change in few Naming 
+conventions.
+ 
+5.Values of the attributes must be closed inside "", ''
+ 
+6. If the value you want to pass to attribute is Object then you must wrap it inside {}.
+ 
+Props:
+ 
+Properties- This is used to share the Data From parent COmponents to Child COmopnnets.
+It is Top-Down APproach only.
+ 
+ 
+State: useState()
+ 
+State is used to store and Manupulate Data.
+ 
+syntax: const [variablename , setVariableName]= useState();
+                    age, setAge
+                    name ,setName
+variablename - It's role is to store the Data
+setVariableName - its role is to modify the data and also Re Render the Entire Component,So then onlyyou
+will see the nEw CHanges on Screen.
+ 
+Styling in React:
+ 
+Inline  CSS - If you want to style a single element .
+ 
+External CSS - If you want to apply the same style to many Elements .
+ 
+Module .CSS - It will take caare of global CSS conflicts
+ 
+Hooks:
+ 
+Funtions that let you hook into React state and its lifecylce features from functional componnets.
+ 
+Hooks will only work in Funcitonal components.
+ 
+Hooks were introduced in React 16.8 to simplify state management and code resusability
+ 
+Rules of Hooks:
+ 
+Only call Hooks at the Top Level
+ 
+oNLY CALL Hooks from React functional components
+ 
+Naming conventions for Hooks:
+ 
+-- Start with use ,like useState,useEffect
+ 
+ 
+Basic Hooks:
+useState
+ 
+useEffect- This will be used to perform side effects (tasks which are dependent 
+on something outside the component)
+ 
+useContext - USed to share data across all the components and solve Prop Drilling problem.
+ 
+ 
+Addtional Hooks:
+ 
+useRef -WE can change the Data here
+ 
+useMemo
+ 
+useReducer
+ 
+useCAllback
+ 
+ 
+useImperativeHandle
+ 
+useLayoutEffect
+ 
+useDebugvalue
+ 
+Events and Forms:
+ 
+ 
+Mouse Events: onCLick,onDoubleClick,onMouseEnter,onMouseLeave
+ 
+Keyborad events: onKeyDown,onKeyPress,onKeyUp
+ 
+Form events:onChange ,onSubmit,onInput ,onFOcus,onBlur
+ 
+Other events:onScroll,onLoad,onError
+ 
+Routing:
+ 
+To navigate between the pages .
+ 
+BrowserRouter,ROutes,Route from react router dom library.
+ 
+REDUX :
+ 
+THis is a 3rd party tool used for state management
+ 
+It help us in managing flobal state in complex applications by proving a sing source of trusth.
+ 
+When to go for Redux?
+ 
+WHen you have global state shared across multiple components.
+ 
+When the application is bigger.
+ 
+When App State is frequently changing.
+ 
+DOn't use REdux when:
+ 
+App is very small and we can use useState or COntext API to share or manage Data.
+ 
+ 
+Core Concepts of REDux:
+ 
+State : The current data it holds. age=0
+ 
+Actions : Events that modifies the State.  changeAge
+ 
+Reducers :These are pure functions that take the current state and action ,and will 
+give you new State.
+ 
+        age=0,changeAge  --> age=18
+ 
+Slice : THis is a collection of redux Logic for a specific feature.
+ 
+ 
+API:
+ 
+FETCH API: A modren JS method for making HTTP calls.This is already built into many browsers .
+ 
+AXIOS: It will work same as fetch but with addtional features like Automatic JSON tranformation and 
+better error handling.
+Features:
+ 
+Supports Promise API
+Can  transform request and response Dqata
+Request Cancellation
+can intercept request and response
+ 
+Testing and its types:
+ 
+Unit testing: this is a method of testing individiual units of a software application in isolation.
+ 
+UI Testinf: This will perform User Interface testing
+ 
+Jest: This is popular testing framework for creating ,running and struturing tests.
+ 
+When we have used create-react-app by default jest is included
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+COnext API
+ 
+import { useState } from "react"
+ 
+ 
+ 
+export default function Statecomp(){
+ 
+            //2
+    const [count,setCount]=useState(0);  //store and manupulate data
+    //setCount have two jobs
+    //1. to update data inside COunt
+    //2. to re-render entire component again
+    return(
+        <>
+            <h2>Count : {count} </h2>
+ 
+            <button
+            onClick={()=>{setCount(count+1)}}
+            >increment</button>
+        </>
+    )
+}
+ 
+Break till 11
+ 
+Back?
+ 
+All topics are clear?
+ 
+ 
+sir can explain the diff between useEffect and useState
+ 
+Important!
+Difference b/e FE and BE and what is Full stack
+ 
+ 
+Why frameworks but not HTML,CSS,JS?
+ 
+ 
+INtro to React:
+ 
+ 
+React.js is a free and open-source JS library to create WebApps.
+ 
+ 
+Developed and Maintained by META (FaceBook)
+ 
+ 
+It is light weight and easily scalable or inegrate with other libraries.
+ 
+ 
+Single-Page Applications VS Traditional Application:
+ 
+ 
+Flexibility of loading Data to the UI based on what we want to show rather than loading entire HTML page.
+ 
+ 
+Key Features of React:
+ 
+ 
+DOM:Always present in browser
+ 
+ 
+Virtual DOM: Re creation of Dom tree will happen in local system ,where it uses difing algo
+
+to identify the changes b/w old Virtual DOm and New Virtual DOM and then only those changes will be applied
+
+to Real DOM(Browser).There are lot of adv.tges due to this.
+ 
+ 
+Component Based Archtecture:These are building blocks of web app.We will break every Code into components
+
+rather than writing whole code in single file. Which allows us to re-use COmponnets.
+ 
+ 
+Unidirectional Data flow: (Props)
+ 
+ 
+Declrative UI with JSX: You will just write the code in react and you don't need to care about how
+
+it process it in backend and render it to UI.
+ 
+ 
+Speed and performance:Due to above fetures Speed and performance will be increased.
+ 
+ 
+Commands:
+ 
+ 
+npx create-react-app reactapp   // Vite 
+
+npm
+ 
+Class based components:
+
+//lifecyclemethods 
+
+    //binding variabvles to using this
+
+    //complex and heavy to maintain
+ 
+Funtional Based Components:
+ 
+//Eaier and performance also increases using Funcitonal components
+
+    //Hooks will replace lifecylce methods
+
+    //No concept of binding using This Key word
+
+    //All the future components and packages and libraries are being developed in Functional Based only
+
+ 
+JSX:
+ 
+1. We must always return a single parent element .We cannot return mulytple elements .
+
+we can use React.Fragment
+ 
+2. Use {} when embeding JS inside HTML
+ 
+3.Tags must be closed/opened properly unlike HTML.
+ 
+4.Like HTML here also we will have attributes to elemets but there will be change in few Naming 
+
+conventions.
+ 
+5.Values of the attributes must be closed inside "", ''
+ 
+6. If the value you want to pass to attribute is Object then you must wrap it inside {}.
+ 
+Props:
+ 
+Properties- This is used to share the Data From parent COmponents to Child COmopnnets.
+
+It is Top-Down APproach only.
+ 
+ 
+State: useState()
+ 
+State is used to store and Manupulate Data.
+ 
+syntax: const [variablename , setVariableName]= useState();
+
+                    age, setAge
+
+                    name ,setName
+
+variablename - It's role is to store the Data
+
+setVariableName - its role is to modify the data and also Re Render the Entire Component,So then onlyyou
+
+will see the nEw CHanges on Screen.
+ 
+Styling in React:
+ 
+Inline  CSS - If you want to style a single element .
+ 
+External CSS - If you want to apply the same style to many Elements .
+ 
+Module .CSS - It will take caare of global CSS conflicts
+ 
+Hooks:
+ 
+Funtions that let you hook into React state and its lifecylce features from functional componnets.
+ 
+Hooks will only work in Funcitonal components.
+ 
+Hooks were introduced in React 16.8 to simplify state management and code resusability
+ 
+Rules of Hooks:
+ 
+Only call Hooks at the Top Level
+ 
+oNLY CALL Hooks from React functional components
+ 
+Naming conventions for Hooks:
+ 
+-- Start with use ,like useState,useEffect
+ 
+ 
+Basic Hooks:
+
+useState
+ 
+useEffect- This will be used to perform side effects (tasks which are dependent 
+
+on something outside the component)
+ 
+useContext - USed to share data across all the components and solve Prop Drilling problem.
+ 
+ 
+Addtional Hooks:
+ 
+useRef -WE can change the Data here
+ 
+useMemo
+ 
+useReducer
+ 
+useCAllback
+ 
+ 
+useImperativeHandle
+ 
+useLayoutEffect
+ 
+useDebugvalue
+ 
+Events and Forms:
+ 
+ 
+Mouse Events: onCLick,onDoubleClick,onMouseEnter,onMouseLeave
+ 
+Keyborad events: onKeyDown,onKeyPress,onKeyUp
+ 
+Form events:onChange ,onSubmit,onInput ,onFOcus,onBlur
+ 
+Other events:onScroll,onLoad,onError
+ 
+Routing:
+ 
+To navigate between the pages .
+ 
+BrowserRouter,ROutes,Route from react router dom library.
+ 
+REDUX :
+ 
+THis is a 3rd party tool used for state management
+ 
+It help us in managing flobal state in complex applications by proving a sing source of trusth.
+ 
+When to go for Redux?
+ 
+WHen you have global state shared across multiple components.
+ 
+When the application is bigger.
+ 
+When App State is frequently changing.
+ 
+DOn't use REdux when:
+ 
+App is very small and we can use useState or COntext API to share or manage Data.
+ 
+ 
+Core Concepts of REDux:
+ 
+State : The current data it holds. age=0
+ 
+Actions : Events that modifies the State.  changeAge
+ 
+Reducers :These are pure functions that take the current state and action ,and will 
+
+give you new State.
+ 
+        age=0,changeAge  --> age=18
+ 
+Slice : THis is a collection of redux Logic for a specific feature.
+ 
+ 
+API:
+ 
+FETCH API: A modren JS method for making HTTP calls.This is already built into many browsers .
+ 
+AXIOS: It will work same as fetch but with addtional features like Automatic JSON tranformation and 
+
+better error handling.
+
+Features:
+ 
+Supports Promise API
+
+Can  transform request and response Dqata
+
+Request Cancellation
+
+can intercept request and response
+ 
+Testing and its types:
+ 
+Unit testing: this is a method of testing individiual units of a software application in isolation.
+ 
+UI Testinf: This will perform User Interface testing
+ 
+Jest: This is popular testing framework for creating ,running and struturing tests.
+ 
+When we have used create-react-app by default jest is included
+
+ 
+Styling:
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+import './Externalcomp.css'
+ 
+export default function Stylecomp() {
+    let name = "Surya"
+    return (
+        <>
+            <h1 style={{ color: "red" }}>JSX Components {2 + 2}</h1>
+            <p >Welcome to the JSX session which you were watching</p>
+            <h1 className="dummy"> Introcdutory of External CSS</h1>
+            <h2 className="dummy"> Begining of External CSS</h2>
+            <button onClick={""}>submit</button>
+        </>
+ 
+ 
+    )
+}
+ 
+externamstyle.css
+ 
+ 
+.dummy {
+    color: blueviolet;
+    background-color: yellowgreen;
+}
+ 
+Hello Sir, I got disconnected due to a network issue. Could you please send me the above notes that you sent before this code?
+ 
+Difference b/e FE and BE and what is Full stack
+
+
+Why frameworks but not HTML,CSS,JS?
+
+
+INtro to React:
+
+
+React.js is a free and open-source JS library to create WebApps.
+
+
+Developed and Maintained by META (FaceBook)
+
+
+It is light weight and easily scalable or inegrate with other libraries.
+
+
+Single-Page Applications VS Traditional Application:
+
+
+Flexibility of loading Data to the UI based on what we want to show rather than loading entire HTML page.
+
+
+Key Features of React:
+
+
+DOM:Always present in browser
+
+
+Virtual DOM: Re creation of Dom tree will happen in local system ,where it uses difing algo
+
+to identify the changes b/w old Virtual DOm and New Virtual DOM and then only those changes will be applied
+
+to Real DOM(Browser).There are lot of adv.tges due to this.
+
+
+Component Based Archtecture:These are building blocks of web app.We will break every Code into components
+
+rather than writing whole code in single file. Which allows us to re-use COmponnets.
+
+
+Unidirectional Data flow: (Props)
+
+
+Declrative UI with JSX: You will just write the code in react and you don't need to care about how
+
+it process it in backend and render it to UI.
+
+
+Speed and performance:Due to above fetures Speed and performance will be increased.
+
+
+Commands:
+
+
+npx create-react-app reactapp   // Vite 
+
+npm
+
+Class based components:
+
+//lifecyclemethods 
+
+    //binding variabvles to using this
+
+    //complex and heavy to maintain
+
+Funtional Based Components:
+
+//Eaier and performance also increases using Funcitonal components
+
+    //Hooks will replace lifecylce methods
+
+    //No concept of binding using This Key word
+
+    //All the future components and packages and libraries are being developed in Functional Based only
+ 
+
+
+JSX:
+
+1. We must always return a single parent element .We cannot return mulytple elements .
+
+we can use React.Fragment
+
+2. Use {} when embeding JS inside HTML
+
+3.Tags must be closed/opened properly unlike HTML.
+
+4.Like HTML here also we will have attributes to elemets but there will be change in few Naming 
+
+conventions.
+
+5.Values of the attributes must be closed inside "", ''
+
+6. If the value you want to pass to attribute is Object then you must wrap it inside {}.
+
+Props:
+
+Properties- This is used to share the Data From parent COmponents to Child COmopnnets.
+
+It is Top-Down APproach only.
+
+
+State: useState()
+
+State is used to store and Manupulate Data.
+
+syntax: const [variablename , setVariableName]= useState();
+
+                    age, setAge
+
+                    name ,setName
+
+variablename - It's role is to store the Data
+
+setVariableName - its role is to modify the data and also Re Render the Entire Component,So then onlyyou
+
+will see the nEw CHanges on Screen.
+
+Styling in React:
+
+Inline  CSS - If you want to style a single element .
+
+External CSS - If you want to apply the same style to many Elements .
+
+Module .CSS - It will take caare of global CSS conflicts
+
+Hooks:
+
+Funtions that let you hook into React state and its lifecylce features from functional componnets.
+
+Hooks will only work in Funcitonal components.
+
+Hooks were introduced in React 16.8 to simplify state management and code resusability
+
+Rules of Hooks:
+
+Only call Hooks at the Top Level
+
+oNLY CALL Hooks from React functional components
+
+Naming conventions for Hooks:
+
+-- Start with use ,like useState,useEffect
+
+
+Basic Hooks:
+
+useState
+
+useEffect- This will be used to perform side effects (tasks which are dependent 
+
+on something outside the component)
+
+useContext - USed to share data across all the components and solve Prop Drilling problem.
+
+
+Addtional Hooks:
+
+useRef -WE can change the Data here
+
+useMemo
+
+useReducer
+
+useCAllback
+
+
+useImperativeHandle
+
+useLayoutEffect
+
+useDebugvalue
+
+Events and Forms:
+
+
+Mouse Events: onCLick,onDoubleClick,onMouseEnter,onMouseLeave
+
+Keyborad events: onKeyDown,onKeyPress,onKeyUp
+
+Form events:onChange ,onSubmit,onInput ,onFOcus,onBlur
+
+Other events:onScroll,onLoad,onError
+
+Routing:
+
+To navigate between the pages .
+
+BrowserRouter,ROutes,Route from react router dom library.
+
+REDUX :
+
+THis is a 3rd party tool used for state management
+
+It help us in managing flobal state in complex applications by proving a sing source of trusth.
+
+When to go for Redux?
+
+WHen you have global state shared across multiple components.
+
+When the application is bigger.
+
+When App State is frequently changing.
+
+DOn't use REdux when:
+
+App is very small and we can use useState or COntext API to share or manage Data.
+
+
+Core Concepts of REDux:
+
+State : The current data it holds. age=0
+
+Actions : Events that modifies the State.  changeAge
+
+Reducers :These are pure functions that take the current state and action ,and will 
+
+give you new State.
+
+        age=0,changeAge  --> age=18
+
+Slice : THis is a collection of redux Logic for a specific feature.
+
+
+API:
+
+FETCH API: A modren JS method for making HTTP calls.This is already built into many browsers .
+
+AXIOS: It will work same as fetch but with addtional features like Automatic JSON tranformation and 
+
+better error handling.
+
+Features:
+
+Supports Promise API
+
+Can  transform request and response Dqata
+
+Request Cancellation
+
+can intercept request and response
+
+Testing and its types:
+
+Unit testing: this is a method of testing individiual units of a software application in isolation.
+
+UI Testinf: This will perform User Interface testing
+
+Jest: This is popular testing framework for creating ,running and struturing tests.
+
+When we have used create-react-app by default jest is included
+ 
+Thank you, Sir
+ 
+Stylecomp:
+ 
+ 
+ 
+ 
+
+
+ 
+import styles from '../Styles/style.module.css'
+ 
+export default function Stylecomp() {
+    let name = "Surya"
+    return (
+        <>
+            <h1 style={{ color: "red" }}>Style Components {2 + 2}</h1>
+           
+            <h1 className={styles.dummy}> Introcdutory of External CSS</h1>
+            <h2 className={styles.dummy}> Begining of External CSS</h2>
+            <button onClick={""}>submit</button>
+        </>
+ 
+ 
+    )
+}
+ 
+styles.module.css:
+ 
+ 
+ 
+ 
+ 
+.dummy {
+    color: blueviolet;
+    background-color: yellowgreen;
+}
+ 
+JSX COmp
+:
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import React from "react"
+ 
+ 
+import styles from "../JSX/Jsxcomp.module.css"
+export function Jsxcomp() {
+    let name = "Surya"
+    return (
+        <>
+            <h1 style={{ color: "red" }}>JSX Components {2 + 2}</h1>
+            <p className={styles.dummy}>Welcome to the JSX session which you were watching</p>
+            <button onClick={""}>submit</button>
+ 
+        </>
+ 
+ 
+    )
+}
+ 
+jsx.modiule.css:
+ 
+ 
+ 
+ 
+ 
+ 
+.dummy {
+    color: #fdfdfc;
+    background-color: rgb(13, 13, 13);
+}
+ 
+
+
+Context comp:
+ 
+ 
+import { createContext } from "react"
+import Dummycomp from "./Dummycomp";
+ 
+ 
+ 
+ 
+export const userDetailsContext=createContext();
+ 
+export default function Contextcomp(){
+    const user={
+        name:"geeta",
+        age:20,
+        email:"geeta@gmail.com"
+    }
+ 
+    return(
+        <>
+            <userDetailsContext.Provider value={user}>
+                <Dummycomp/>
+ 
+            </userDetailsContext.Provider>
+ 
+           
+        </>
+    )
+}
+ 
+Dummy COmp:
+ 
+ 
+ 
+import { useContext } from "react"
+import { userDetailsContext } from "./Contextcomp";
+ 
+ 
+ 
+export default function Dummycomp() {
+    const userDetails = useContext(userDetailsContext);
+    return (
+        <>
+            <h3>Dummycomp</h3>
+            <p>
+                Name : {userDetails.name}
+                Age : {userDetails.age}
+                email : {userDetails.email}
+ 
+            </p>
+        </>
+    )
+}
+ 
